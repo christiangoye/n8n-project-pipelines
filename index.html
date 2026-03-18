@@ -245,9 +245,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
     <span class="flow-badge p1">Pipeline 1</span>
     <span class="flow-label">General US Openings</span>
   </div>
-  <div class="flow-desc">Scraping diario de vacantes US en Indeed &rarr; clasificacion IA binaria &rarr; Excel diario + empresas con dominio para downstream</div>
+  <div class="flow-desc">Scraping diario de vacantes US en Indeed &rarr; clasificacion IA binaria &rarr; Excel diario al equipo comercial</div>
   <div class="stats">
-    <div class="stat-pill"><span class="v">6</span><span class="l">Nodos</span></div>
+    <div class="stat-pill"><span class="v">4</span><span class="l">Nodos</span></div>
     <div class="stat-pill"><span class="v">00:00 UTC</span><span class="l">Trigger</span></div>
     <div class="stat-pill"><span class="v">2K-5K</span><span class="l">Vacantes/dia</span></div>
     <div class="stat-pill"><span class="v">$60-80</span><span class="l">/mes</span></div>
@@ -296,61 +296,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 
     <div class="node" data-node="guo-4" onclick="selectNode(this)">
       <div class="node-head">
-        <div class="node-icon scraping">&#128269;</div>
-        <div class="node-info">
-          <div class="node-id">GUO-4 &middot; N4</div>
-          <div class="node-name">Domain Discovery</div>
-        </div>
-        <div class="node-tags"><span class="tag tool">Indeed /cmp/</span><span class="tag paid">Bright Data</span></div>
-      </div>
-    </div>
-
-    <div class="connector">
-      <div class="conn-line" style="height:8px"></div>
-      <div class="conn-label">&iquest;Dominio encontrado en /cmp/?</div>
-      <div class="conn-line" style="height:8px"></div>
-    </div>
-
-    <div class="branch-container">
-      <div class="branch">
-        <span class="branch-label yes">SI</span>
-        <div class="conn-line" style="height:14px"></div>
-        <div class="conn-arrow">&#9662;</div>
-      </div>
-      <div class="branch">
-        <span class="branch-label no">NO</span>
-        <div class="conn-line" style="height:14px"></div>
-        <div style="font-size:10px;color:var(--purple);text-align:center;padding:2px 0">Bright Data MCP<br>fallback</div>
-        <div class="conn-line" style="height:14px"></div>
-        <div class="conn-arrow">&#9662;</div>
-      </div>
-    </div>
-
-    <div class="connector"><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
-
-    <div class="node" data-node="guo-5" onclick="selectNode(this)">
-      <div class="node-head">
-        <div class="node-icon db">&#128451;</div>
-        <div class="node-info">
-          <div class="node-id">GUO-5 &middot; N5</div>
-          <div class="node-name">Asociacion de Empresa</div>
-        </div>
-        <div class="node-tags"><span class="tag db">PostgreSQL</span><span class="tag db">solvo_shared</span></div>
-      </div>
-    </div>
-
-    <div class="connector">
-      <div class="conn-line" style="height:12px"></div>
-      <div class="conn-label">is_remote_viable = true</div>
-      <div class="conn-line" style="height:12px"></div>
-      <div class="conn-arrow">&#9662;</div>
-    </div>
-
-    <div class="node" data-node="guo-6" onclick="selectNode(this)">
-      <div class="node-head">
         <div class="node-icon llm">&#129302;</div>
         <div class="node-info">
-          <div class="node-id">GUO-6 &middot; N6</div>
+          <div class="node-id">GUO-4 &middot; N4</div>
           <div class="node-name">Clasificacion IA + Reporte</div>
         </div>
         <div class="node-tags"><span class="tag ai">GPT-4o-mini</span><span class="tag email">Brevo</span></div>
@@ -360,7 +308,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
     <div class="connector"><div class="conn-line" style="height:16px"></div><div class="conn-arrow">&#9662;</div></div>
 
     <div class="event-bridge" onclick="showProject('co',document.querySelectorAll('.tab')[2])">
-      Alimenta &rarr; <strong>Cold Outreach</strong> (vacantes viables + empresas con dominio)
+      Alimenta &rarr; <strong>Cold Outreach</strong> (vacantes viables)
     </div>
 
     <!-- Cross-project -->
@@ -702,39 +650,7 @@ const DATA = {
     output:'titulo, descripcion,\nsalario_min, salario_max,\nmodalidad, tipo_empleo,\nfecha_publicacion'
   },
   'guo-4': {
-    id:'GUO-4', node:'N4', title:'Domain Discovery',
-    sub:'Descubre el dominio oficial de la empresa',
-    tags:[{t:'Indeed /cmp/',c:'tool'},{t:'Bright Data',c:'paid'}],
-    desc:[
-      'Accede al perfil de empleador Indeed /cmp/ para extraer website oficial',
-      'Si /cmp/ no tiene website: fallback via Bright Data MCP (nombre + localizacion)',
-      'Normaliza dominio (lowercase, sin protocolo, sin www)',
-      'Descarta portales de empleo y redes sociales como falsos positivos',
-      'Dominio habilita enriquecimiento downstream con Apollo.io'
-    ],
-    tools:['n8n','Indeed /cmp/ Profile','Bright Data MCP'],
-    tables:['solvo_shared.company'],
-    input:'company_name\ncompany_location\nindeed_cmp_url',
-    output:'company_domain\n(normalizado)'
-  },
-  'guo-5': {
-    id:'GUO-5', node:'N5', title:'Asociacion de Empresa',
-    sub:'Registro centralizado de empresas con dominio',
-    tags:[{t:'PostgreSQL',c:'db'},{t:'solvo_shared',c:'db'}],
-    desc:[
-      'Busca empresa por nombre en base de datos',
-      'Si no existe, crea nueva entrada con dominio descubierto',
-      'Si existe sin website, actualiza con dominio descubierto',
-      'Asocia ID de empresa a cada vacante',
-      'Propagacion de dominio para enriquecimiento downstream'
-    ],
-    tools:['n8n','PostgreSQL'],
-    tables:['solvo_shared.company','solvo_shared.vacancy'],
-    input:'company_name\ncompany_domain',
-    output:'company_id\n(nuevo o existente)'
-  },
-  'guo-6': {
-    id:'GUO-6', node:'N6', title:'Clasificacion IA + Reporte',
+    id:'GUO-4', node:'N4', title:'Clasificacion IA + Reporte',
     sub:'Filtrado inteligente y entrega por email',
     tags:[{t:'GPT-4o-mini',c:'ai'},{t:'Brevo',c:'email'}],
     desc:[
@@ -742,7 +658,7 @@ const DATA = {
       'Clasificacion binaria: viable (true) o no viable (false) para trabajo remoto',
       'Genera Excel con vacantes viables del dia',
       'Envia por email a lista configurable (equipo comercial)',
-      'Resultado: Excel diario + empresas con dominio listas para downstream'
+      'Resultado: Excel diario con vacantes tech viables para trabajo remoto'
     ],
     tools:['n8n','OpenAI GPT-4o-mini','Brevo Email'],
     tables:['solvo_shared.vacancy'],
