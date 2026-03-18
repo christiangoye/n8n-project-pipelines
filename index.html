@@ -411,9 +411,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
         <div class="node-icon llm">&#129302;</div>
         <div class="node-info">
           <div class="node-id">CDM-5 &middot; N5</div>
-          <div class="node-name">Sintesis IA (Claude)</div>
+          <div class="node-name">Sintesis IA (OpenAI)</div>
         </div>
-        <div class="node-tags"><span class="tag ai">Claude</span><span class="tag db">PostgreSQL</span></div>
+        <div class="node-tags"><span class="tag ai">OpenAI</span><span class="tag db">PostgreSQL</span></div>
       </div>
     </div>
 
@@ -674,13 +674,13 @@ const DATA = {
     desc:[
       'Nombre de la empresa (obligatorio)',
       'Dominio web (opcional, mejora precision)',
-      'Ubicacion \u2014 ciudad y estado (opcional)',
+      'location (opcional, string con ciudad y estado)',
       'Solo procesa empresas en pipeline = Lead no investigadas',
       'Trigger: webhook desde Cold Outreach u otros pipelines'
     ],
     tools:['n8n','Webhook'],
     tables:['solvo_shared.company (pipeline=Lead)'],
-    input:'company_name\ncompany_domain (opt)\ncity, state (opt)',
+    input:'company_name\ncompany_domain (opt)\nlocation (opt)',
     output:'Empresa en cola\nde investigacion'
   },
   'cdm-2': {
@@ -732,9 +732,9 @@ const DATA = {
     output:'datos_complementarios\n(Google, web, LinkedIn)'
   },
   'cdm-5': {
-    id:'CDM-5', node:'N5', title:'Sintesis IA (Claude)',
+    id:'CDM-5', node:'N5', title:'Sintesis IA (OpenAI)',
     sub:'Modelo de IA unifica datos de todas las fuentes',
-    tags:[{t:'Claude',c:'ai'},{t:'PostgreSQL',c:'db'}],
+    tags:[{t:'OpenAI',c:'ai'},{t:'PostgreSQL',c:'db'}],
     desc:[
       'Perfil empresa: 8 campos (nombre, web, industria, empleados, ubicacion, ingresos, fundacion, LinkedIn)',
       'Investigacion: 6 campos (propuesta de valor, mision, vision, fortalezas, historia, sales pitch)',
@@ -742,7 +742,7 @@ const DATA = {
       'Prioridad de fuentes: LinkedIn > sitio web > Apollo > Google',
       'Guarda en BD y cambia pipeline de Lead a Prospecting'
     ],
-    tools:['n8n','Claude (Anthropic)','PostgreSQL'],
+    tools:['n8n','OpenAI','PostgreSQL'],
     tables:['solvo_shared.company','solvo_shared.company_research'],
     input:'datos_apollo{}\ndatos_brightdata{}\n(si aplica)',
     output:'perfil_empresa (8)\nresearch (6)\nsales_pitch\nbusiness_signals'
