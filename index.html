@@ -334,7 +334,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
   </div>
   <div class="flow-desc">Research automatizado: enriquecimiento de empresas (Apollo + Bright Data + IA) &rarr; descubrimiento de decisores con email verificado</div>
   <div class="stats">
-    <div class="stat-pill"><span class="v">6</span><span class="l">Nodos</span></div>
+    <div class="stat-pill"><span class="v">8</span><span class="l">Nodos</span></div>
     <div class="stat-pill"><span class="v">Webhook</span><span class="l">Trigger</span></div>
     <div class="stat-pill"><span class="v">100-400</span><span class="l">Empresas/dia</span></div>
     <div class="stat-pill"><span class="v">86%</span><span class="l">Completitud</span></div>
@@ -363,6 +363,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
         <div class="node-info">
           <div class="node-id">CDM-2 &middot; N2</div>
           <div class="node-name">Query Apollo</div>
+          <div class="node-sub">Org Search (dominio) + Org Enrichment</div>
         </div>
         <div class="node-tags"><span class="tag paid">Apollo.io</span></div>
       </div>
@@ -421,20 +422,101 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 
     <div class="feature-section"><div class="feature-title">Decision Maker Finder</div></div>
 
+    <!-- HUPR-2.1: Búsqueda de Contactos en Apollo -->
     <div class="node" data-node="cdm-6" onclick="selectNode(this)">
       <div class="node-head">
         <div class="node-icon api">&#128101;</div>
         <div class="node-info">
-          <div class="node-id">CDM-6 &middot; N6</div>
-          <div class="node-name">Descubrimiento Decision Makers</div>
+          <div class="node-id">CDM-6 &middot; HUPR-2.1</div>
+          <div class="node-name">B&uacute;squeda de Contactos en Apollo</div>
+          <div class="node-sub">People Search: Director, VP, C-Suite en ops, RRHH, finanzas</div>
         </div>
-        <div class="node-tags"><span class="tag paid">Apollo</span><span class="tag paid">Hunter.io</span></div>
+        <div class="node-tags"><span class="tag paid">Apollo</span></div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
+
+    <div class="condition-diamond" data-node="cdm-6b" onclick="selectNode(this)">
+      <span class="cond-icon">&#9670;</span>
+      <span class="cond-text">&iquest;Apollo retorn&oacute; &ge;1 contacto?</span>
+    </div>
+
+    <div class="connector"><div class="conn-line" style="height:4px"></div></div>
+
+    <div class="branch-container">
+      <div class="branch">
+        <span class="branch-label yes">SI &ge;1</span>
+        <div class="conn-line" style="height:10px"></div>
+        <div class="conn-arrow">&#9662;</div>
+        <!-- HUPR-2.2: Enriquecimiento de Contactos en Apollo -->
+        <div class="node" data-node="cdm-7" onclick="selectNode(this)" style="margin-top:4px">
+          <div class="node-head">
+            <div class="node-icon api">&#128101;</div>
+            <div class="node-info">
+              <div class="node-id">CDM-7 &middot; HUPR-2.2</div>
+              <div class="node-name">Enriquecimiento en Apollo</div>
+              <div class="node-sub">People Enrichment: email, tel&eacute;fono, LinkedIn</div>
+            </div>
+            <div class="node-tags"><span class="tag paid">Apollo</span></div>
+          </div>
+        </div>
+        <div class="conn-line" style="height:10px"></div>
+        <div class="conn-arrow">&#9662;</div>
+      </div>
+      <div class="branch">
+        <span class="branch-label no">NO = 0</span>
+        <div class="conn-line" style="height:10px"></div>
+        <div class="conn-arrow">&#9662;</div>
+        <!-- HUPR-2.3: Consulta Previa en Hunter -->
+        <div class="node" data-node="cdm-8" onclick="selectNode(this)" style="margin-top:4px">
+          <div class="node-head">
+            <div class="node-icon api">&#128270;</div>
+            <div class="node-info">
+              <div class="node-id">CDM-8 &middot; HUPR-2.3 &middot; Fallback</div>
+              <div class="node-name">Consulta Previa en Hunter</div>
+              <div class="node-sub">Email Count: verifica si hay datos antes de gastar cr&eacute;ditos</div>
+            </div>
+            <div class="node-tags"><span class="tag free">Gratis</span></div>
+          </div>
+        </div>
+        <div class="conn-line" style="height:8px"></div>
+        <div class="conn-arrow">&#9662;</div>
+        <!-- HUPR-2.4: Búsqueda de Contactos en Hunter -->
+        <div class="node" data-node="cdm-9" onclick="selectNode(this)" style="margin-top:4px">
+          <div class="node-head">
+            <div class="node-icon api">&#128101;</div>
+            <div class="node-info">
+              <div class="node-id">CDM-9 &middot; HUPR-2.4 &middot; Fallback</div>
+              <div class="node-name">B&uacute;squeda de Contactos en Hunter</div>
+              <div class="node-sub">Domain Search: contactos por dominio</div>
+            </div>
+            <div class="node-tags"><span class="tag paid">Hunter.io</span></div>
+          </div>
+        </div>
+        <div class="conn-line" style="height:10px"></div>
+        <div class="conn-arrow">&#9662;</div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
+
+    <!-- HUPR-2.5: Verificación de Emails y Guardado -->
+    <div class="node" data-node="cdm-10" onclick="selectNode(this)">
+      <div class="node-head">
+        <div class="node-icon api">&#9989;</div>
+        <div class="node-info">
+          <div class="node-id">CDM-10 &middot; HUPR-2.5</div>
+          <div class="node-name">Verificaci&oacute;n de Emails + Guardado</div>
+          <div class="node-sub">Hunter Email Verifier &rarr; guardar contactos en BD</div>
+        </div>
+        <div class="node-tags"><span class="tag paid">Hunter</span><span class="tag db">PostgreSQL</span></div>
       </div>
     </div>
 
     <div class="connector">
       <div class="conn-line" style="height:10px"></div>
-      <div class="conn-label">Email verificado &check; &rarr; Hunter Verifier</div>
+      <div class="conn-label">Contactos verificados &check; guardados en BD</div>
       <div class="conn-line" style="height:10px"></div>
       <div class="conn-arrow">&#9662;</div>
     </div>
@@ -685,19 +767,20 @@ const DATA = {
   },
   'cdm-2': {
     id:'CDM-2', node:'N2', title:'Query Apollo',
-    sub:'Apollo Organization Enrichment como fuente primaria',
+    sub:'Apollo Organization Search + Enrichment como fuente primaria',
     tags:[{t:'Apollo.io',c:'paid'}],
     desc:[
-      'Busca por dominio (preferido) o por nombre de empresa',
+      'Si no se proporciona dominio: Apollo Organization Search busca por nombre de empresa para descubrir el dominio',
+      'Con dominio (proporcionado o descubierto): Apollo Organization Enrichment obtiene datos completos',
       'Retorna: industria, empleados, ingresos, telefono, LinkedIn',
       'Cubre 92% de dominios con datos exclusivos',
       'Fuente primaria de datos estructurados',
       'Extrae campos clave para perfil de 14 campos'
     ],
-    tools:['n8n','Apollo.io Organization Enrichment'],
+    tools:['n8n','Apollo.io Organization Search','Apollo.io Organization Enrichment'],
     tables:['solvo_shared.company'],
-    input:'company_name\ncompany_domain',
-    output:'industry, employees,\nrevenue, phone,\nlinkedin_url, founded,\nlocation, website'
+    input:'company_name\ncompany_domain (opt)',
+    output:'company_domain\n(descubierto si faltaba)\nindustry, employees,\nrevenue, phone,\nlinkedin_url, founded,\nlocation, website'
   },
   'cdm-3': {
     id:'CDM-3', node:'N3', title:'Evaluacion de Completitud',
@@ -748,22 +831,95 @@ const DATA = {
     output:'perfil_empresa (8)\nresearch (6)\nsales_pitch\nbusiness_signals'
   },
   'cdm-6': {
-    id:'CDM-6', node:'N6', title:'Descubrimiento Decision Makers',
-    sub:'Busca personas con cargos de decision en la empresa',
-    tags:[{t:'Apollo',c:'paid'},{t:'Hunter.io',c:'paid'}],
+    id:'CDM-6', node:'HUPR-2.1', title:'Busqueda de Contactos en Apollo',
+    sub:'Apollo People Search: identifica decision makers por dominio',
+    tags:[{t:'Apollo',c:'paid'}],
     desc:[
-      'Apollo People Search: identifica Director, VP, C-Suite en operaciones, RRHH, finanzas, experiencia del cliente',
-      'Apollo Enrichment: obtiene emails verificados de contactos',
-      'Hunter Domain Search: descubre contactos adicionales por dominio',
-      'Hunter Email Finder: completa emails faltantes de contactos',
-      'Hunter Email Verifier: confirma validez antes de outreach',
-      'Cruza resultados para evitar duplicados',
-      'Emails invalidos descartados, catch-all a verificacion manual'
+      'Verifica que la empresa tiene dominio antes de buscar',
+      'Apollo People Search filtra por seniority (Director, VP, C-Suite) y departamentos (ops, RRHH, finanzas, CX)',
+      'Si retorna \u22651 contacto: continua con enriquecimiento Apollo (HUPR-2.2)',
+      'Si retorna 0 contactos: activa fallback Hunter (HUPR-2.3)'
     ],
-    tools:['Apollo People Search','Apollo Enrichment','Hunter Domain Search','Hunter Email Finder','Hunter Email Verifier'],
+    tools:['Apollo People Search API'],
+    tables:[],
+    input:'company_domain\nperson_seniorities[]\nperson_departments[]',
+    output:'contactos[] con\nnombre, cargo,\norganization_id'
+  },
+
+  'cdm-6b': {
+    id:'CDM-6B', node:'Condition', title:'Resultado Apollo People Search',
+    sub:'Evalua si Apollo retorno contactos para decidir ruta',
+    tags:[{t:'Condicional',c:'cond'}],
+    desc:[
+      '\u22651 contacto: ruta Apollo \u2014 enriquecimiento (HUPR-2.2) y luego verificacion + guardado (HUPR-2.5)',
+      '0 contactos: ruta Hunter \u2014 consulta previa (HUPR-2.3), busqueda (HUPR-2.4) y luego verificacion + guardado (HUPR-2.5)'
+    ],
+    tools:['n8n (IF node)'],
+    tables:[],
+    input:'apollo_contacts_count',
+    output:'branch: Apollo (HUPR-2.2)\no Hunter (HUPR-2.3)'
+  },
+  'cdm-7': {
+    id:'CDM-7', node:'HUPR-2.2', title:'Enriquecimiento de Contactos en Apollo',
+    sub:'Apollo People Enrichment: email, telefono, LinkedIn por contacto',
+    tags:[{t:'Apollo',c:'paid'}],
+    desc:[
+      'Enriquece cada contacto encontrado por Apollo People Search',
+      'Obtiene email con estado de verificacion (verified/unverified), telefono, perfil LinkedIn',
+      'Emails verified quedan listos, emails unverified pasan a verificacion en HUPR-2.5',
+      '1 credito por contacto enriquecido'
+    ],
+    tools:['Apollo People Enrichment API'],
+    tables:[],
+    input:'apollo_contact_ids[]',
+    output:'contactos[] con\nemail, email_status,\ntelefono, linkedin_url'
+  },
+  'cdm-8': {
+    id:'CDM-8', node:'HUPR-2.3', title:'Consulta Previa en Hunter (Fallback)',
+    sub:'Email Count: verifica disponibilidad de datos antes de gastar creditos',
+    tags:[{t:'Gratis',c:'free'}],
+    desc:[
+      'Solo se ejecuta cuando Apollo People Search retorno 0 contactos',
+      'Consulta gratuita que evita gastar creditos en busquedas vacias',
+      'Si hay emails registrados para el dominio: continua con busqueda Hunter (HUPR-2.4)',
+      'Si 0 emails: omite HUPR-2.4, pasa directo a guardado (HUPR-2.5) sin contactos'
+    ],
+    tools:['Hunter Email Count API'],
+    tables:[],
+    input:'company_domain',
+    output:'email_count (int)'
+  },
+  'cdm-9': {
+    id:'CDM-9', node:'HUPR-2.4', title:'Busqueda de Contactos en Hunter (Fallback)',
+    sub:'Hunter Domain Search: contactos por dominio con filtro seniority',
+    tags:[{t:'Hunter.io',c:'paid'}],
+    desc:[
+      'Hunter Domain Search con type=personal y seniority=senior,executive',
+      'Extrae patron de email del dominio (campo pattern de la respuesta)',
+      'Identifica si dominio es catch-all (campo accept_all)',
+      'Arma lista de contactos con nombre, cargo y fuente "Hunter"',
+      'Pasa contactos a verificacion y guardado (HUPR-2.5)'
+    ],
+    tools:['Hunter Domain Search API'],
+    tables:[],
+    input:'company_domain\ntype=personal\nseniority=senior,executive',
+    output:'contactos[] con\nnombre, cargo, email,\nconfidence, pattern'
+  },
+  'cdm-10': {
+    id:'CDM-10', node:'HUPR-2.5', title:'Verificacion de Emails + Guardado',
+    sub:'Hunter Email Verifier + guardar contactos en BD',
+    tags:[{t:'Hunter',c:'paid'},{t:'PostgreSQL',c:'db'}],
+    desc:[
+      'Recibe contactos con emails pendientes de verificacion (de HUPR-2.2 o HUPR-2.4)',
+      'Hunter Email Verifier confirma validez de cada email pendiente',
+      'Email undeliverable: contacto no se guarda',
+      'Cualquier otro resultado (deliverable, risky, unknown): contacto se guarda',
+      'Escribe en public.contact: nombre, cargo, email, telefono, LinkedIn, fuente, estado verificacion'
+    ],
+    tools:['Hunter Email Verifier API','PostgreSQL'],
     tables:['solvo_shared.contact'],
-    input:'company_id\ncompany_domain\nseniority_levels[]',
-    output:'contactos[] con\nnombre, cargo, email,\nemail_status\n(2-10 por empresa)'
+    input:'contactos[] con\nemail sin verificar',
+    output:'contactos verificados\nguardados en BD\n(2-10 por empresa)'
   },
 
   // ── Cold Outreach ──
