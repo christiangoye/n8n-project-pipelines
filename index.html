@@ -224,7 +224,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 
 <div class="topbar">
   <h1>Solvo AI Pipelines</h1>
-  <span class="version">v1.0</span>
+  <span class="version">v2.0</span>
   <div class="tabs">
     <div class="tab active" onclick="showProject('guo',this)">General US Openings</div>
     <div class="tab" onclick="showProject('cdm',this)">Company &amp; Decision-Makers</div>
@@ -540,110 +540,133 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
   </div>
 </div>
 
-<!-- ──── COLD OUTREACH ──── -->
+<!-- ──── COLD OUTREACH v2 ──── -->
 <div id="co" class="flow-content">
   <div class="flow-meta">
     <span class="flow-badge p3">Pipeline 3</span>
-    <span class="flow-label">Cold Outreach</span>
+    <span class="flow-label">Cold Outreach v2</span>
   </div>
-  <div class="flow-desc">Emails personalizados automaticos: seleccion de prospectos &rarr; generacion de copy con IA &rarr; envio controlado via Brevo</div>
+  <div class="flow-desc">Workflow diario: bifurca empresas no investigadas (webhook Research, fire &amp; forget) y empresas listas (copy IA enriquecido con research + template HTML Brevo). Sin cola, sin lotes, sin esperas.</div>
   <div class="stats">
-    <div class="stat-pill"><span class="v">5</span><span class="l">Nodos</span></div>
-    <div class="stat-pill"><span class="v">Cada 3 dias</span><span class="l">Trigger</span></div>
-    <div class="stat-pill"><span class="v">100-150</span><span class="l">Emails/dia</span></div>
-    <div class="stat-pill"><span class="v">3 lotes</span><span class="l">Distribucion</span></div>
+    <div class="stat-pill"><span class="v">6</span><span class="l">Nodos</span></div>
+    <div class="stat-pill"><span class="v">9 AM EST</span><span class="l">Trigger</span></div>
+    <div class="stat-pill"><span class="v">200-750</span><span class="l">Emails/dia</span></div>
+    <div class="stat-pill"><span class="v">Diario</span><span class="l">Frecuencia</span></div>
   </div>
 
   <div class="flowchart">
 
-    <div class="node" data-node="co-1" onclick="selectNode(this)">
-      <div class="node-head">
-        <div class="node-icon trigger">&#9201;</div>
-        <div class="node-info">
-          <div class="node-id">CO-1 &middot; N1</div>
-          <div class="node-name">Deteccion y Cola</div>
-        </div>
-        <div class="node-tags"><span class="tag tool">Cron 3d</span><span class="tag db">PostgreSQL</span></div>
-      </div>
-    </div>
-
-    <div class="connector"><div class="conn-line"></div><div class="conn-label">prospectos con vacantes viables + cooldown 7 dias</div><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
-
-    <div class="condition-diamond" data-node="co-2" onclick="selectNode(this)">
-      <span class="cond-icon">&#9670;</span>
-      <span class="cond-text">&iquest;Tiene research previo?</span>
-    </div>
-
-    <div class="connector"><div class="conn-line" style="height:4px"></div></div>
+    <div class="feature-section"><div class="feature-title">Feature 1 &mdash; Seleccion Diaria de Prospectos</div></div>
 
     <div class="branch-container">
       <div class="branch">
-        <span class="branch-label yes">SI</span>
-        <div class="conn-line" style="height:20px"></div>
-        <div style="font-size:10px;color:var(--green);text-align:center;padding:2px 0">Continua con<br>datos existentes</div>
-        <div class="conn-line" style="height:20px"></div>
-        <div class="conn-arrow">&#9662;</div>
+        <div class="node" data-node="co-q1" onclick="selectNode(this)">
+          <div class="node-head">
+            <div class="node-icon db">Q1</div>
+            <div class="node-info">
+              <div class="node-id">HUECC-5.1</div>
+              <div class="node-name">Empresas Listas</div>
+              <div class="node-sub">Investigadas + contactos + vacantes</div>
+            </div>
+            <div class="node-tags"><span class="tag db">PostgreSQL</span></div>
+          </div>
+        </div>
       </div>
       <div class="branch">
-        <span class="branch-label no">NO</span>
-        <div class="conn-line" style="height:10px"></div>
-        <div class="conn-arrow">&#9662;</div>
-        <div class="event-bridge" onclick="showProject('cdm',document.querySelectorAll('.tab')[1])" style="margin-top:4px;font-size:11px">
-          Webhook &rarr; <strong>Company &amp; Decision-Makers</strong>
+        <div class="node" data-node="co-q2" onclick="selectNode(this)">
+          <div class="node-head">
+            <div class="node-icon trigger">Q2</div>
+            <div class="node-info">
+              <div class="node-id">HUECC-5.2</div>
+              <div class="node-name">Disparo Research</div>
+              <div class="node-sub">Fire &amp; forget &rarr; CDM Pipeline</div>
+            </div>
+            <div class="node-tags"><span class="tag tool">Webhook</span></div>
+          </div>
         </div>
-        <div class="conn-line" style="height:10px"></div>
-        <div class="conn-arrow">&#9662;</div>
       </div>
     </div>
 
-    <div class="connector"><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
+    <div class="connector">
+      <div class="conn-line" style="height:8px"></div>
+      <div class="conn-label">Q2 &rarr; webhook Research Pipeline (sin espera) &nbsp;|&nbsp; Q1 continua &darr;</div>
+      <div class="conn-line" style="height:8px"></div>
+      <div class="conn-arrow">&#9662;</div>
+    </div>
 
-    <div class="node" data-node="co-3" onclick="selectNode(this)">
+    <div class="event-bridge" onclick="showProject('cdm',document.querySelectorAll('.tab')[1])">
+      Q2 &rarr; Webhook a <strong>Company &amp; Decision-Makers</strong> &mdash; fire &amp; forget (sin espera)
+    </div>
+
+    <div class="connector"><div class="conn-line" style="height:28px"></div><div class="conn-arrow">&#9662;</div></div>
+
+    <div class="feature-section"><div class="feature-title">Feature 2 &mdash; Generacion de Copy Enriquecido</div></div>
+
+    <div class="node" data-node="co-data" onclick="selectNode(this)">
       <div class="node-head">
         <div class="node-icon db">&#128451;</div>
         <div class="node-info">
-          <div class="node-id">CO-3 &middot; N3</div>
-          <div class="node-name">Query de Vacantes</div>
+          <div class="node-id">HUECC-6.1</div>
+          <div class="node-name">Query Vacantes + Research Data</div>
+          <div class="node-sub">Vacantes viables + sales_pitch + value_prop + contacto</div>
         </div>
         <div class="node-tags"><span class="tag db">PostgreSQL</span></div>
       </div>
     </div>
 
-    <div class="connector"><div class="conn-line"></div><div class="conn-label">ultimas 3 vacantes viables</div><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
+    <div class="connector"><div class="conn-line"></div><div class="conn-label">empresa + research + vacantes + contacto</div><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
 
-    <div class="node" data-node="co-4" onclick="selectNode(this)">
+    <div class="node" data-node="co-copy" onclick="selectNode(this)">
       <div class="node-head">
         <div class="node-icon llm">&#129302;</div>
         <div class="node-info">
-          <div class="node-id">CO-4 &middot; N4</div>
-          <div class="node-name">Generacion de Copy IA</div>
+          <div class="node-id">HUECC-6.2</div>
+          <div class="node-name">Generacion Copy IA (2 bloques)</div>
+          <div class="node-sub">subject + intro_copy (research) + vacancies_copy (roles)</div>
         </div>
         <div class="node-tags"><span class="tag ai">GPT-4o-mini</span></div>
       </div>
     </div>
 
-    <div class="connector"><div class="conn-line"></div><div class="conn-label">subject + body personalizado + CTA</div><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
+    <div class="connector"><div class="conn-line" style="height:28px"></div><div class="conn-arrow">&#9662;</div></div>
 
-    <div class="node" data-node="co-5" onclick="selectNode(this)">
+    <div class="feature-section"><div class="feature-title">Feature 3 &mdash; Template HTML y Envio por Brevo</div></div>
+
+    <div class="node" data-node="co-template" onclick="selectNode(this)">
+      <div class="node-head">
+        <div class="node-icon output">&#127912;</div>
+        <div class="node-info">
+          <div class="node-id">HUECC-7.1</div>
+          <div class="node-name">Template HTML Brevo</div>
+          <div class="node-sub">Marca Solvo + variables dinamicas + responsive</div>
+        </div>
+        <div class="node-tags"><span class="tag email">Brevo</span><span class="tag cond">Marketing</span></div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="conn-line"></div><div class="conn-label">template + variables IA</div><div class="conn-line" style="height:8px"></div><div class="conn-arrow">&#9662;</div></div>
+
+    <div class="node" data-node="co-send" onclick="selectNode(this)">
       <div class="node-head">
         <div class="node-icon output">&#128232;</div>
         <div class="node-info">
-          <div class="node-id">CO-5 &middot; N5</div>
-          <div class="node-name">Envio Brevo</div>
+          <div class="node-id">HUECC-7.2</div>
+          <div class="node-name">Envio con Template Brevo</div>
+          <div class="node-sub">9 AM-5 PM EST lun-vie &middot; cooldown 30 dias</div>
         </div>
-        <div class="node-tags"><span class="tag email">Brevo API</span><span class="tag tool">100-150/dia</span></div>
+        <div class="node-tags"><span class="tag email">Brevo API</span><span class="tag tool">200-750/dia</span></div>
       </div>
     </div>
 
     <div class="connector">
       <div class="conn-line" style="height:10px"></div>
-      <div class="conn-label">cooldown_until = NOW + 7 days</div>
+      <div class="conn-label">last_contacted_at = NOW &middot; cooldown 30 dias</div>
       <div class="conn-line" style="height:10px"></div>
       <div class="conn-arrow">&#9662;</div>
     </div>
 
     <div style="max-width:540px;width:100%;padding:12px 18px;background:var(--green-dim);border:1px solid rgba(61,217,160,0.3);border-radius:8px;text-align:center;font-size:12px;color:var(--green)">
-      &#9889; Emails personalizados con vacantes especificas enviados a decisores
+      &#9889; Emails con copy enriquecido (research + vacantes) enviados via template HTML profesional
     </div>
 
     <!-- Cross-project -->
@@ -652,7 +675,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
       <div class="cross-flow">
         <div class="cross-box cb1" onclick="showProject('guo',document.querySelectorAll('.tab')[0])">General US<br>Openings</div>
         <div class="cross-arrow">vacantes viables &rarr;</div>
-        <div class="cross-box cb2" onclick="showProject('co',document.querySelectorAll('.tab')[2])">Cold<br>Outreach</div>
+        <div class="cross-box cb2" onclick="showProject('co',document.querySelectorAll('.tab')[2])">Cold<br>Outreach v2</div>
         <div class="cross-arrow">si falta research &rarr;</div>
         <div class="cross-box cb3" onclick="showProject('cdm',document.querySelectorAll('.tab')[1])">Company &amp;<br>Decision-Makers</div>
       </div>
@@ -922,87 +945,109 @@ const DATA = {
     output:'contactos verificados\nguardados en BD\n(2-10 por empresa)'
   },
 
-  // ── Cold Outreach ──
-  'co-1': {
-    id:'CO-1', node:'N1', title:'Deteccion y Cola',
-    sub:'Cada 3 dias, identifica prospectos listos para contactar',
-    tags:[{t:'Cron 3d',c:'tool'},{t:'PostgreSQL',c:'db'}],
+  // ── Cold Outreach v2 ──
+  'co-q1': {
+    id:'HUECC-5.1', node:'Seleccion Diaria', title:'Empresas Listas para Email (Q1)',
+    sub:'Query diario: empresas investigadas + contactos + vacantes + cooldown expirado',
+    tags:[{t:'PostgreSQL',c:'db'},{t:'Diario',c:'tool'}],
     desc:[
-      'Query prospectos nuevos con vacantes viables (is_remote_viable = true)',
-      'Filtra no contactados recientemente (cooldown 7 dias)',
-      'Divide resultado en 3 lotes para procesamiento distribuido',
-      'Cada lote se procesa en un dia diferente',
-      'Volumen objetivo: 100-150 emails/dia'
-    ],
-    tools:['n8n','Cron Scheduler','PostgreSQL'],
-    tables:['solvo_shared.company','solvo_shared.vacancy','solvo_cold_email.cold_email_queue'],
-    input:'cron trigger\n(cada 3 dias)',
-    output:'prospectos[]\nen 3 lotes\n(~50 por lote)'
-  },
-  'co-2': {
-    id:'CO-2', node:'N2', title:'Motor de Prospeccion',
-    sub:'Verifica si existe research previo de la empresa',
-    tags:[{t:'Webhook',c:'tool'},{t:'Condicional',c:'cond'}],
-    desc:[
-      'Verifica si ya existe research previo en company_research',
-      'Si existe: continua con datos existentes (perfil + sales pitch)',
-      'Si NO existe: dispara webhook a Company & Decision-Makers pipeline',
-      'Espera resultado del research antes de continuar',
-      'Extrae: value prop, decisores con email, business signals'
-    ],
-    tools:['n8n','Webhook (a CDM pipeline)','PostgreSQL'],
-    tables:['solvo_shared.company_research','solvo_shared.contact'],
-    input:'company_id',
-    output:'tiene_research: bool\nsi NO: trigger CDM\nsi SI: research{}'
-  },
-  'co-3': {
-    id:'CO-3', node:'N3', title:'Query de Vacantes',
-    sub:'Obtiene las vacantes especificas del prospecto',
-    tags:[{t:'PostgreSQL',c:'db'}],
-    desc:[
-      'Query ultimas 3 vacantes viables (is_remote_viable = true)',
-      'Extrae: titulo del puesto, ubicacion, modalidad',
-      'Estas vacantes se mencionaran en el email personalizado',
-      'Datos provienen del pipeline General US Openings',
-      'Selecciona las mas recientes y relevantes'
+      'Selecciona empresas con is_researched = true',
+      'Tiene al menos 1 contacto con email verificado en company_contacts',
+      'Tiene vacantes viables (is_remote_viable = true)',
+      'last_contacted_at es NULL (nunca contactada) o mayor a 30 dias',
+      'pipeline = prospecting',
+      'Si retorna 0 empresas, el flujo termina sin error',
+      'Las empresas seleccionadas pasan al flujo de copy y envio'
     ],
     tools:['n8n','PostgreSQL'],
-    tables:['solvo_shared.vacancy'],
-    input:'company_id\nis_remote_viable=true\nLIMIT 3',
-    output:'vacantes[] con\ntitulo, ubicacion,\nmodalidad'
+    tables:['public.company','public.company_contacts','public.vacancies'],
+    input:'Cron 9 AM EST lun-vie',
+    output:'empresas[] listas\npara email'
   },
-  'co-4': {
-    id:'CO-4', node:'N4', title:'Generacion de Copy IA',
-    sub:'Crea email personalizado con contexto completo',
+  'co-q2': {
+    id:'HUECC-5.2', node:'Seleccion Diaria', title:'Disparo Research (Q2)',
+    sub:'Empresas no investigadas \u2192 webhook al Research Pipeline (fire & forget)',
+    tags:[{t:'Webhook',c:'tool'},{t:'Async',c:'cond'}],
+    desc:[
+      'Selecciona empresas con is_researched = false y vacantes viables',
+      'Por cada empresa, dispara webhook al Research Pipeline con: company_name, location',
+      'No espera respuesta \u2014 fire & forget',
+      'Empresas investigadas sin contactos quedan excluidas permanentemente',
+      'Si retorna 0 empresas, no dispara ningun webhook',
+      'El Research Pipeline (CDM) es independiente: investiga, guarda contactos, marca is_researched = true'
+    ],
+    tools:['n8n','Webhook (a CDM)'],
+    tables:['public.company','public.vacancies'],
+    input:'Query empresas\nis_researched=false\n+ vacantes viables',
+    output:'Webhook x empresa\nal Research Pipeline\n(fire & forget)'
+  },
+  'co-data': {
+    id:'HUECC-6.1', node:'Copy Enriquecido', title:'Query Vacantes + Research Data',
+    sub:'Obtiene vacantes, datos de research y todos los contactos verificados por empresa',
+    tags:[{t:'PostgreSQL',c:'db'}],
+    desc:[
+      'Ultimas 3 vacantes viables: titulo del puesto, ubicacion, modalidad',
+      'Datos de empresa: nombre, industria, cantidad de empleados, ubicacion',
+      'Datos de research: sales_pitch, value_proposition, strengths_differentiators',
+      'Todos los contactos con email verificado: nombre completo, cargo, email (2-5 por empresa)',
+      'Si no hay datos de research suficientes, usa datos basicos + vacantes como fallback'
+    ],
+    tools:['n8n','PostgreSQL'],
+    tables:['public.company','public.company_research','public.company_contacts','public.vacancies'],
+    input:'empresas[] de Q1',
+    output:'vacantes[3]\nresearch_data\ncontactos[] verificados'
+  },
+  'co-copy': {
+    id:'HUECC-6.2', node:'Copy Enriquecido', title:'Generacion Copy IA (2 bloques)',
+    sub:'IA genera subject + intro_copy (research) + vacancies_copy (roles especificos)',
     tags:[{t:'GPT-4o-mini',c:'ai'}],
     desc:[
-      'Input: decisor (nombre, cargo) + empresa (perfil, research) + vacantes especificas',
-      'Output: subject + body mencionando roles concretos que la empresa esta buscando',
-      'CTA: agendar reunion de 15 minutos',
-      'Tono profesional, personalizado, no generico',
-      'Menciona como Solvo puede cubrir las vacantes detectadas con talento LATAM'
+      'Input: contacto (nombre, cargo) + empresa (nombre, industria, tamano) + research (sales_pitch, value_prop, strengths) + vacantes (titulo, ubicacion)',
+      'Output 1 \u2014 subject: personalizado, menciona empresa o vacante, max 100 chars',
+      'Output 2 \u2014 intro_copy: parrafo basado en research. NO menciona vacantes',
+      'Output 3 \u2014 vacancies_copy: parrafo mencionando roles especificos que estan buscando',
+      'Copy conciso, directo, profesional. Sin spam words',
+      'Menciona nombre de empresa y contacto como personalizacion minima'
     ],
     tools:['n8n','OpenAI GPT-4o-mini'],
-    tables:['solvo_cold_email.cold_email_queue'],
-    input:'decisor{nombre, cargo}\nempresa{perfil, research}\nvacantes[3]',
-    output:'email_subject\nemail_body\n(personalizado)'
+    tables:[],
+    input:'contacto + empresa\n+ research data\n+ 3 vacantes',
+    output:'subject\nintro_copy\nvacancies_copy'
   },
-  'co-5': {
-    id:'CO-5', node:'N5', title:'Envio Brevo',
-    sub:'Distribuye emails en horario optimo',
-    tags:[{t:'Brevo API',c:'email'},{t:'100-150/dia',c:'tool'}],
+  'co-template': {
+    id:'HUECC-7.1', node:'Template y Envio', title:'Template HTML Brevo',
+    sub:'Template profesional con marca Solvo y variables dinamicas para contenido IA',
+    tags:[{t:'Brevo',c:'email'},{t:'Marketing',c:'cond'}],
     desc:[
-      'Horario: 9 AM - 5 PM EST, lunes a viernes',
-      'Volumen: 100-150 emails diarios para mantener reputacion del dominio',
-      'Actualiza cooldown_until = NOW + 7 dias para evitar re-contacto',
-      'Alta deliverability con dominio verificado (SPF/DKIM)',
-      'Fallback: Microsoft Graph para casos especiales',
-      'Tracking de opens, clicks y bounces via Brevo'
+      'Disenado en Brevo con marca Solvo (logo, colores corporativos, tipografia)',
+      'Secciones: saludo personalizado, intro copy (IA), vacancies copy (IA), boton CTA, footer Solvo',
+      'Variables: contact_name, company_name, intro_copy, vacancies_copy, cta_url',
+      'Responsive: desktop y mobile',
+      'Tracking de opens y clicks habilitado',
+      'Sender con dominio verificado de Solvo'
     ],
-    tools:['n8n','Brevo API','Microsoft Graph (fallback)'],
-    tables:['solvo_cold_email.cold_email_queue'],
-    input:'email_subject\nemail_body\ndestinatario_email',
-    output:'email_enviado\ncooldown_until\nstatus: sent'
+    tools:['Brevo Editor'],
+    tables:[],
+    input:'Diseno marca Solvo\nVariables dinamicas',
+    output:'Template en Brevo\nlisto para envio'
+  },
+  'co-send': {
+    id:'HUECC-7.2', node:'Template y Envio', title:'Envio con Template Brevo',
+    sub:'Envia email a todos los contactos verificados usando template + variables IA. Cooldown 30 dias.',
+    tags:[{t:'Brevo API',c:'email'},{t:'200-750/dia',c:'tool'}],
+    desc:[
+      'Envia a cada contacto con email verificado de la empresa usando template de Brevo',
+      'Copy (intro + vacantes) es el mismo por empresa — solo cambia el saludo por contacto',
+      'Pasa variables: subject, contact_name, company_name, intro_copy, vacancies_copy, cta_url',
+      'Solo envia en horario laboral: 9 AM - 5 PM EST, lunes a viernes',
+      'Post-envio a todos los contactos: actualiza last_contacted_at (cooldown 30 dias)',
+      'Si falla para un contacto, continua con el siguiente',
+      'No requiere tabla de cola \u2014 genera y envia en el mismo ciclo'
+    ],
+    tools:['n8n','Brevo API'],
+    tables:['public.company (last_contacted_at)'],
+    input:'Template Brevo\n+ variables IA\n+ contactos[] verificados',
+    output:'Email enviado\nlast_contacted_at\nactualizado'
   }
 };
 
